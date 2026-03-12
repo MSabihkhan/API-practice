@@ -35,11 +35,8 @@ app.get('/about',(req,res)=>{
 app.get('/contract',(req,res)=>{
     res.send("Contract page")
 })
-
-app.get('/users/:name',(req,res)=>{
-    const Name  = req.params.name;
-    res.send(`Hello ${Name}`)
-})
+const userroutes = require('./routes/users')
+app.use('/users',userroutes)
 
 
 
